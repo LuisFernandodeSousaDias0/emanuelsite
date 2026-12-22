@@ -1,0 +1,29 @@
+COMO USAR O SITE
+
+ABRIR
+Dê dois cliques no arquivo index.html. Ele abre no navegador, sem instalar nada.
+
+MUDAR TEXTOS, VÍDEOS E CONTATO
+1. Abra o arquivo conteudo.js em um editor de código (o VS Code é gratuito).
+2. Troque o que está entre aspas e salve.
+3. Volte ao navegador e atualize a página (Command + R no Mac).
+
+TROCAR A FOTO INICIAL
+1. Coloque a foto nova na pasta "fotos".
+2. Em conteudo.js, troque o nome na linha que começa com "foto:".
+Funciona melhor uma foto com fundo claro e liso, parecido com o bege do site.
+
+TROCAR AS FOTOS DO "QUEM SOU EU?"
+1. Coloque as fotos novas na pasta "fotos". Fotos em pé funcionam melhor.
+2. Em conteudo.js, troque os nomes dentro de "fotosSobre".
+O tempo de cada foto fica em "segundosPorFoto".
+
+COLOCAR UM VÍDEO
+Do Instagram: copie o link do post e cole em "video". O post precisa ser público.
+De arquivo: coloque o .mp4 na pasta "videos" e escreva, por exemplo:
+  video: "videos/casamento.mp4"
+Em "capa", coloque uma imagem do próprio vídeo, por exemplo "fotos/capa-casamento.jpg".
+Use nomes sem espaço e sem acento, e prefira arquivos com menos de 20 MB, para o site não travar.
+
+Para adicionar mais um vídeo, copie uma linha { ... }, inteira e cole logo embaixo.
+Para tirar um vídeo, apague a linha dele.

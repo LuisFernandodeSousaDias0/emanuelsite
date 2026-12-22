@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emanuel | Portfólio de videomaker</title>
+  <meta name="description" content="Portfólio de vídeos do videomaker Emanuel.">
+  <meta name="theme-color" content="#f5f5dc">
+  <link rel="preload" as="image" href="fotos/foto-inicial.jpg">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#videos">Ir para os vídeos</a>
+
+  <main>
+    <section class="inicio" id="inicio">
+      <img class="inicio-foto" id="foto-inicial" src="fotos/foto-inicial.jpg" alt="">
+      <div class="inicio-texto">
+        <h1 aria-label="Portfolio"><span class="letras" id="titulo" aria-hidden="true"></span></h1>
+        <p class="inicio-linha">
+          <span id="ano">2027</span>
+          <span>Videomaking</span>
+        </p>
+        <a class="botao" id="confira" href="#sobre">Confira</a>
+      </div>
+    </section>
+
+    <section class="sobre" id="sobre" tabindex="-1" aria-labelledby="sobre-titulo">
+      <div class="fotos" id="fotos" role="group" aria-label="Fotos">
+        <div class="fotos-pilha" id="fotos-pilha"></div>
+        <button class="fotos-proxima" id="fotos-proxima" type="button" aria-label="Próxima foto"></button>
+        <div class="controles" id="fotos-controles">
+        </div>
+      </div>
+      <div class="sobre-conteudo">
+        <h2 id="sobre-titulo">Quem sou eu?</h2>
+        <div class="sobre-texto" id="sobre-texto"></div>
+      </div>
+    </section>
+
+    <!-- A seção é bem alta, mas a tela dentro dela fica parada: rolar para baixo leva os vídeos para o lado -->
+    <section class="videos" id="videos" aria-labelledby="videos-titulo">
+      <div class="videos-tela" id="videos-tela">
+        <h2 class="videos-titulo" id="videos-titulo">Vídeos</h2>
+        <ul class="trilho" id="trilho"></ul>
+        <div class="controles" id="videos-controles">
+          <button class="icone" id="videos-pausa" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ligado" d="M8 5v14M16 5v14"/><path class="desligado" d="M8 5l11 7-11 7z"/></svg>
+          </button>
+          <button class="icone" id="videos-som" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6.5 9H3v6h3.5l4.5 4z"/><path class="ligado" d="M15 9a4.2 4.2 0 0 1 0 6M18 6a8.5 8.5 0 0 1 0 12"/><path class="desligado" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <h2>Vamos gravar?</h2>
+      <div class="contato-links" id="contato-links"></div>
+      <p class="rodape"><span data-nome>Emanuel</span>, videomaker</p>
+    </section>
+  </main>
+
+  <!-- Faixas de cinema que fecham e abrem ao clicar em CONFIRA -->
+  <div class="faixas" id="faixas" aria-hidden="true"><i class="sombra"></i><i class="sombra"></i><i></i><i></i></div>
+
+  <noscript><p class="sem-js">Ative o JavaScript do navegador para ver os vídeos.</p></noscript>
+  <script src="conteudo.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
