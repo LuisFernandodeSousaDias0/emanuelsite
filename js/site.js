@@ -307,45 +307,100 @@
     atualizarContagem();
   }, { threshold: 0.35 }).observe($("fotos"));
 
-  /* CONFIRA: as faixas fecham como no cinema e abrem já no "Quem sou eu?" */
+  /* CONFIRA: a foto inicial atravessa a tela e vira a primeira foto do "Quem sou eu?" */
   let emTransicao = false;
 
   $("confira").addEventListener("click", async (e) => {
-    if (semMovimento) return; // vai direto, sem animação
+    if (semMovimento || !fotos.length) return; // vai direto, sem animação
     e.preventDefault();
     if (emTransicao) return;
     emTransicao = true;
 
-    const faixas = [...$("faixas").children];
-    const fora = ["translateY(-100%)", "translateY(100%)"];
-    const fechar = { duration: 850, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "both" };
-    $("faixas").classList.add("ativas");
+    const curva = "cubic-bezier(.65, 0, .15, 1)";
+    const inicial = $("foto-inicial");
+    const de = inicial.getBoundingClientRect();
+    const para = $("fotos").getBoundingClientRect();
+    const paraY = para.top - $("sobre").getBoundingClientRect().top;
+    mostrar(0, 1);
+    fotos[0].getAnimations().forEach((a) => a.cancel());
 
-    const saida = [
-      ...[...$("titulo").children].map((letra) => letra.animate(
-        { transform: ["none", `translateX(calc(${letra.style.getPropertyValue("--ate-centro")} * 7cqw))`] }, fechar)),
-      $("foto-inicial").animate({ transform: ["none", "scale(1.12)"] }, fechar),
-      ...faixas.map((f, i) => f.animate({ transform: [fora[i % 2], "none"] }, fechar)),
+    // Duas cópias viajam juntas: a da tela inicial some enquanto a do "Quem sou eu?" aparece
+    const fundo = criar("div", "viagem-fundo");
+    const saindo = inicial.cloneNode();
+    const chegando = fotos[0].cloneNode();
+    saindo.removeAttribute("id");
+    chegando.className = "viagem-chegada";
+    [[saindo, de], [chegando, para]].forEach(([img, r]) => {
+      img.style.cssText = `inset: 0 auto auto 0; width: ${r.width}px; height: ${r.height}px;`;
+    });
+    $("viagem").replaceChildren(fundo, saindo, chegando);
+    await Promise.all([saindo, chegando].map((img) => img.decode().catch(() => {})));
+
+    const lugar = (x, y) => `translate3d(${x}px, ${y}px, 0)`;
+    const caminho = { transform: [lugar(de.left, de.top), lugar(para.left, paraY)] };
+    const tempo = { duration: 1250, easing: curva, fill: "both" };
+    const viagem = [
+      saindo.animate(caminho, tempo),
+      chegando.animate(caminho, tempo),
+      saindo.animate({ opacity: [1, 0, 0], offset: [0, .5, 1] }, { ...tempo, easing: "linear" }),
+      chegando.animate({ opacity: [0, 1, 1], offset: [0, .35, 1] }, { ...tempo, easing: "linear" }),
     ];
-    await Promise.all(saida.map((a) => a.finished));
+    $("viagem").classList.add("ativa");
+    inicial.style.visibility = "hidden";
 
+    // As letras sobem uma a uma e o fundo troca de tom por baixo da foto
+    const saida = [...$("titulo").children, ...document.querySelectorAll(".inicio-linha, .botao")].map((el, i) => el.animate(
+      { transform: ["none", "translateY(-2.5em)"], opacity: [1, 0] },
+      { duration: 420, delay: i * 25, easing: "cubic-bezier(.6, 0, .8, .3)", fill: "both" }));
+    const troca = fundo.animate({ opacity: [0, 1] }, { duration: 380, delay: 260, fill: "both" });
+    await troca.finished;
+
+    // A tela já está toda na cor do "Quem sou eu?": troca de seção sem ninguém ver
+    $("fotos").style.opacity = 0;
     $("sobre").scrollIntoView({ behavior: "instant" });
     history.pushState(null, "", "#sobre");
     $("sobre").focus({ preventScroll: true });
-
-    const abrir = { duration: 950, delay: 120, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "both" };
-    const abertura = faixas.map((f, i) => f.animate({ transform: ["none", fora[i % 2]] }, abrir));
+    fundo.remove();
     [...document.querySelector(".sobre-conteudo").children].forEach((el, i) => {
       el.animate(
         { transform: ["translateY(3.5rem)", "none"], opacity: [0, 1] },
-        { duration: 900, delay: 450 + i * 110, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" });
+        { duration: 900, delay: 250 + i * 130, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" });
     });
-    await Promise.all(abertura.map((a) => a.finished));
+    await Promise.all(viagem.map((a) => a.finished));
 
-    $("faixas").classList.remove("ativas");
-    [...saida, ...abertura].forEach((a) => a.cancel()); // deixa a tela inicial como estava
+    // Deixa tudo como estava, para poder voltar e clicar de novo
+    $("fotos").style.opacity = "";
+    inicial.style.visibility = "";
+    $("viagem").classList.remove("ativa");
+    $("viagem").replaceChildren();
+    saida.forEach((a) => a.cancel());
     emTransicao = false;
   });
+
+  /* O que eu faço */
+  C.servicos.forEach((s) => {
+    const li = criar("li");
+    li.append(criar("h3", "", s.nome), criar("p", "", s.texto));
+    $("servicos-lista").append(li);
+  });
+  $("servicos").hidden = !C.servicos.length;
+
+  /* Depoimento */
+  $("depoimento-frase").textContent = C.depoimento.frase;
+  $("depoimento-autor").textContent = C.depoimento.autor;
+  $("depoimento").hidden = !C.depoimento.frase;
+
+  /* Design */
+  C.design.forEach((d) => {
+    const li = criar("li");
+    const img = criar("img");
+    img.src = d.arquivo;
+    img.alt = d.descricao;
+    img.loading = "lazy";
+    li.append(img, criar("h3", "", d.titulo), criar("p", "", d.tipo));
+    $("design-lista").append(li);
+  });
+  $("design").hidden = !C.design.length;
 
   /* Contato */
   function contato(nome, valor, link) {
@@ -360,8 +415,10 @@
     a.rel = "noopener";
     $("contato-links").append(a);
   }
-  const numero = C.whatsapp && C.whatsapp.replace(/\D/g, "");
+  // Aceita o número ou o link curto do WhatsApp (https://wa.me/message/...)
+  const linkWhatsapp = /^https:\/\/wa\.me\//.test(C.whatsapp || "") ? C.whatsapp : null;
+  const numero = C.whatsapp && (linkWhatsapp || C.whatsapp.replace(/\D/g, ""));
   const usuario = C.instagram && C.instagram.replace(/^@/, "").trim();
-  contato("Chamar no WhatsApp", numero, `https://wa.me/${numero}?text=${encodeURIComponent(C.mensagemWhatsapp)}`);
+  contato("Chamar no WhatsApp", numero, linkWhatsapp || `https://wa.me/${numero}?text=${encodeURIComponent(C.mensagemWhatsapp)}`);
   contato("Instagram", usuario, `https://www.instagram.com/${encodeURIComponent(usuario || "")}/`);
 })();

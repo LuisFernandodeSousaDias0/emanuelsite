@@ -6,7 +6,7 @@
   <title>Emanuel | Portfólio de videomaker</title>
   <meta name="description" content="Portfólio de vídeos do videomaker Emanuel.">
   <meta name="theme-color" content="#f5f5dc">
-  <link rel="preload" as="image" href="fotos/foto-inicial.jpg">
+  <link rel="preload" as="image" href="fotos/emanuel-1.jpg">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
 
   <main>
     <section class="inicio" id="inicio">
-      <img class="inicio-foto" id="foto-inicial" src="fotos/foto-inicial.jpg" alt="">
+      <img class="inicio-foto" id="foto-inicial" src="fotos/emanuel-1.jpg" alt="">
       <div class="inicio-texto">
         <h1 aria-label="Portfolio"><span class="letras" id="titulo" aria-hidden="true"></span></h1>
         <p class="inicio-linha">
@@ -38,6 +38,11 @@
       </div>
     </section>
 
+    <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+      <h2 id="servicos-titulo">O que eu faço</h2>
+      <ul class="servicos-lista" id="servicos-lista"></ul>
+    </section>
+
     <!-- A seção é bem alta, mas a tela dentro dela fica parada: rolar para baixo leva os vídeos para o lado -->
     <section class="videos" id="videos" aria-labelledby="videos-titulo">
       <div class="videos-tela" id="videos-tela">
@@ -54,15 +59,29 @@
       </div>
     </section>
 
+    <section class="depoimento" id="depoimento" aria-label="Depoimento de cliente">
+      <figure>
+        <blockquote id="depoimento-frase"></blockquote>
+        <figcaption id="depoimento-autor"></figcaption>
+      </figure>
+    </section>
+
+    <section class="design" id="design" aria-labelledby="design-titulo">
+      <h2 id="design-titulo">Também faço design</h2>
+      <ul class="design-lista" id="design-lista"></ul>
+    </section>
+
     <section class="contato" id="contato">
-      <h2>Vamos gravar?</h2>
-      <div class="contato-links" id="contato-links"></div>
+      <div>
+        <h2>Vamos gravar?</h2>
+        <div class="contato-links" id="contato-links"></div>
+      </div>
       <p class="rodape"><span data-nome>Emanuel</span>, videomaker</p>
     </section>
   </main>
 
-  <!-- Faixas de cinema que fecham e abrem ao clicar em CONFIRA -->
-  <div class="faixas" id="faixas" aria-hidden="true"><i class="sombra"></i><i class="sombra"></i><i></i><i></i></div>
+  <!-- Ao clicar em CONFIRA, a foto inicial viaja por aqui até o lugar dela no "Quem sou eu?" -->
+  <div class="viagem" id="viagem" aria-hidden="true"></div>
 
   <noscript><p class="sem-js">Ative o JavaScript do navegador para ver os vídeos.</p></noscript>
   <script src="conteudo.js"></script>

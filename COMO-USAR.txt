@@ -12,6 +12,8 @@ TROCAR A FOTO INICIAL
 1. Coloque a foto nova na pasta "fotos".
 2. Em conteudo.js, troque o nome na linha que começa com "foto:".
 Funciona melhor uma foto com fundo claro e liso, parecido com o bege do site.
+Ao clicar em CONFIRA, essa foto atravessa a tela e vira a primeira do "Quem sou eu?".
+Por isso, use a mesma foto na primeira linha de "fotosSobre".
 
 TROCAR AS FOTOS DO "QUEM SOU EU?"
 1. Coloque as fotos novas na pasta "fotos". Fotos em pé funcionam melhor.
@@ -27,3 +29,8 @@ Use nomes sem espaço e sem acento, e prefira arquivos com menos de 20 MB, para 
 
 Para adicionar mais um vídeo, copie uma linha { ... }, inteira e cole logo embaixo.
 Para tirar um vídeo, apague a linha dele.
+
+MUDAR SERVIÇOS, DEPOIMENTO E DESIGN
+Em conteudo.js, procure "servicos", "depoimento" e "design" e troque os textos entre aspas.
+Peça autorização à cliente antes de publicar o depoimento.
+As imagens de design ficam na pasta "fotos".
